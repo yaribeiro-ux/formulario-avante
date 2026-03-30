@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cadastro — Contabilidade Associada | Avante Educação</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --n1:#060E1E; --n2:#0A1628; --n3:#0F2040; --n4:#162B55; --n5:#1E3A6E;
+  --bl:#1A4DA0; --bl2:#2563C7; --ice:#E8F0FF; --ice2:#F0F5FF;
+  --wh:#FFFFFF; --gr:#E4EAF4; --tx:#0A1628; --su:#4A5A7A;
+  --gn:#1A7A4A; --rd:#B02020; --r:10px; --r2:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--n2);min-height:100vh;color:var(--tx);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(135deg,var(--n1) 0%,var(--n3) 55%,var(--n2) 100%);z-index:0}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231E3A6E' fill-opacity='0.2'%3E%3Cpath d='M28 2L54 28L28 54L2 28z'/%3E%3C/g%3E%3C/svg%3E");opacity:.45;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 0 60px}
+/* LOGO */
+.logo-area{text-align:center;padding:38px 24px 22px}
+.evt-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:5px 14px;font-size:10px;color:rgba(255,255,255,.6);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.dot{width:6px;height:6px;background:#4DFFB4;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.logo-main{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(44px,13vw,60px);color:#fff;letter-spacing:5px;line-height:1;text-transform:uppercase}
+.logo-sub{font-family:'Rajdhani',sans-serif;font-weight:300;font-size:clamp(10px,3vw,13px);color:rgba(255,255,255,.65);letter-spacing:9px;text-transform:uppercase;padding-top:6px;margin-bottom:20px}
+.logo-area h2{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:clamp(18px,5vw,24px);color:#fff;letter-spacing:1px;margin-bottom:7px}
+.logo-area p{font-size:13px;color:rgba(255,255,255,.52);line-height:1.65;max-width:370px;margin:0 auto}
+/* PROGRESS */
+.prog{padding:0 18px 16px}
+.dots{display:flex;gap:5px;margin-bottom:7px}
+.sd{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);transition:background .35s}
+.sd.active{background:rgba(255,255,255,.9)} .sd.done{background:rgba(255,255,255,.32)}
+.plbl{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase}
+.plbl span{color:rgba(255,255,255,.75)}
+/* CARD */
+.card{background:#fff;border-radius:var(--r2);margin:0 13px;box-shadow:0 8px 36px rgba(6,14,30,.25);display:none;overflow:hidden;animation:fup .3s ease}
+.card.active{display:block}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.cs{background:linear-gradient(100deg,var(--n2),var(--n4));padding:16px 20px;display:flex;align-items:center;gap:12px}
+.ci{width:38px;height:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ct{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:.5px}
+.cs2{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+.cb{padding:22px 20px}
+/* FIELDS */
+.f{margin-bottom:15px} .f:last-child{margin-bottom:0}
+.f>label{display:block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;color:var(--n3);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}
+.f label .req{color:var(--bl2)} .f label .opt{color:var(--su);font-weight:400;font-size:11px;text-transform:none;letter-spacing:0;margin-left:4px;font-family:'DM Sans',sans-serif}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1.5px solid var(--gr);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:15px;color:var(--tx);background:var(--ice2);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--bl);background:#fff;box-shadow:0 0 0 4px rgba(26,77,160,.1)}
+.f input.error,.f select.error{border-color:var(--rd);box-shadow:0 0 0 4px rgba(176,32,32,.07)}
+.em{font-size:11px;color:var(--rd);margin-top:4px;display:none;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.3px}
+.f.he .em{display:block}
+.f textarea{resize:vertical;min-height:78px}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M0 0l5.5 7L11 0z' fill='%231A4DA0'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fh{font-size:11px;color:var(--su);margin-top:4px;line-height:1.5}
+/* CHECKBOXES */
+.cg{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ci2{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1.5px solid var(--gr);border-radius:9px;cursor:pointer;transition:border-color .2s,background .2s;background:var(--ice2);user-select:none}
+.ci2:hover{border-color:var(--bl);background:#EEF4FF} .ci2.ck{border-color:var(--bl);background:#EEF4FF}
+.ci2 input{display:none}
+.cb2{width:17px;height:17px;border:2px solid var(--gr);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;background:#fff}
+.ci2.ck .cb2{background:var(--n2);border-color:var(--n2)}
+.cb2::after{content:'';width:4px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translate(-1px,-1px);opacity:0;transition:opacity .15s}
+.ci2.ck .cb2::after{opacity:1}
+.ci2 span{font-size:13.5px;color:var(--tx)}
+/* SCALE */
+.sg{display:flex;gap:5px;margin-top:6px}
+.sb{flex:1;padding:10px 3px;border:1.5px solid var(--gr);border-radius:9px;background:var(--ice2);text-align:center;cursor:pointer;transition:all .2s;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:var(--su)}
+.sb:hover{border-color:var(--bl);color:var(--bl)} .sb.sel{border-color:var(--n2);background:var(--n2);color:#fff}
+.sl{display:flex;justify-content:space-between;margin-top:4px}
+.sl span{font-size:10px;color:var(--su);font-family:'Rajdhani',sans-serif;letter-spacing:.5px}
+/* RADIO */
+.rg{display:flex;gap:7px;margin-top:4px;flex-wrap:wrap}
+.rb{flex:1;min-width:100px;padding:11px 8px;border:1.5px solid var(--gr);border-radius:9px;background:var(--ice2);text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:var(--su);transition:all .2s;user-select:none}
+.rb:hover{border-color:var(--bl);color:var(--bl)} .rb.sel{border-color:var(--n2);background:var(--n2);color:#fff;font-weight:600}
+/* DIVIDER */
+.dv{height:1px;background:var(--gr);margin:18px 0}
+/* COUNTER */
+.cng{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cni{background:var(--ice2);border:1.5px solid var(--gr);border-radius:9px;padding:10px;text-align:center}
+.cni label{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--n3);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px}
+.cni input{width:100%;border:none;background:transparent;text-align:center;font-size:21px;font-weight:700;font-family:'Rajdhani',sans-serif;color:var(--n2);padding:0;outline:none}
+/* INFO BOXES */
+.ib{border-radius:0 9px 9px 0;padding:12px 13px;margin-bottom:16px;font-size:12.5px;line-height:1.6}
+.ib.bl{background:#EEF4FF;border-left:4px solid var(--bl);color:#1A3A7A}
+.ib.gn{background:#EAFAF2;border-left:4px solid var(--gn);color:#0F4A2A}
+.ib strong{display:block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+/* TERMS */
+.tb{background:var(--ice2);border:1.5px solid var(--gr);border-radius:var(--r);padding:13px;margin-bottom:15px;font-size:12.5px;color:var(--su);line-height:1.7}
+.tb h4{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:12px;color:var(--n2);letter-spacing:.5px;margin-bottom:7px;text-transform:uppercase}
+/* BUTTONS */
+.bg{display:flex;gap:9px;padding:13px 13px 0}
+.btn{flex:1;padding:15px;border-radius:var(--r);border:none;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.bk{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.12);flex:0 0 auto;padding:15px 17px;font-size:13px}
+.bk:hover{background:rgba(255,255,255,.12)}
+.bn{background:var(--n2);color:#fff;border:1.5px solid var(--n4)}
+.bn:hover{background:var(--n3);transform:translateY(-1px);box-shadow:0 6px 20px rgba(6,14,30,.4)}
+.bs{background:linear-gradient(135deg,var(--n3),var(--n5));color:#fff;width:100%;border:1.5px solid var(--n5);margin-top:0}
+.bs:hover{background:linear-gradient(135deg,var(--n4),var(--bl));transform:translateY(-1px);box-shadow:0 6px 22px rgba(6,14,30,.45)}
+/* SUCCESS */
+.sc{display:none;text-align:center;padding:48px 24px;animation:fup .4s ease}
+.sc.show{display:block}
+.si2{width:88px;height:88px;background:linear-gradient(135deg,var(--n3),var(--n5));border:3px solid rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 20px;animation:pop .5s cubic-bezier(.68,-.55,.27,1.55) .2s both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.sc h2{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:28px;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.sc p{font-size:13.5px;color:rgba(255,255,255,.55);line-height:1.7;max-width:350px;margin:0 auto 26px}
+.scard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:var(--r2);padding:18px;margin:0 13px;text-align:left}
+.sitem{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;color:rgba(255,255,255,.68);line-height:1.55}
+.sitem:last-child{border-bottom:none}
+.sitem .ico{font-size:16px;flex-shrink:0;margin-top:1px}
+@media(max-width:380px){.fr{grid-template-columns:1fr}.cng{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo-area">
+    <div class="evt-badge"><span class="dot"></span>Evento Abril 2026</div>
+    <div class="logo-main">AVANTE</div>
+    <div class="logo-sub">E D U C A Ç Ã O</div>
+    <h2>Contabilidade Associada</h2>
+    <p>Preencha o cadastro para formalizar sua entrada no modelo Avante e começar a ativar sua carteira.</p>
+  </div>
+
+  <div class="prog" id="progWrap">
+    <div class="dots" id="dotRow"></div>
+    <div class="plbl">ETAPA <span id="sLbl">1</span> DE <span id="tLbl">6</span></div>
+  </div>
+
+  <!-- ETAPA 1 -->
+
+  <div class="card active" data-step="1">
+    <div class="cs"><div class="ci">🏢</div><div><div class="ct">Dados do Escritório</div><div class="cs2">Informações cadastrais do seu escritório contábil</div></div></div>
+    <div class="cb">
+      <div class="f"><label>Razão Social / Nome do Escritório <span class="req">*</span></label><input type="text" id="nE" placeholder="Ex: Silva &amp; Associados Contabilidade Ltda"><div class="em">Informe o nome do escritório.</div></div>
+      <div class="f"><label>CNPJ <span class="req">*</span></label><input type="text" id="cn" placeholder="00.000.000/0001-00" maxlength="18" inputmode="numeric"><div class="em">CNPJ inválido.</div></div>
+      <div class="fr">
+        <div class="f"><label>WhatsApp do Escritório <span class="req">*</span></label><input type="tel" id="wE" placeholder="(00) 00000-0000" maxlength="15"><div class="em">WhatsApp inválido.</div></div>
+        <div class="f"><label>Ano de Fundação <span class="req">*</span></label><input type="number" id="aF" placeholder="Ex: 2015" min="1950" max="2026" inputmode="numeric"><div class="em">Informe o ano.</div></div>
+      </div>
+      <div class="f"><label>E-mail do Escritório <span class="req">*</span></label><input type="email" id="eE" placeholder="contato@escritorio.com.br" inputmode="email"><div class="em">E-mail inválido.</div></div>
+      <div class="fr">
+        <div class="f"><label>Site <span class="opt">(opcional)</span></label><input type="text" id="st" placeholder="www.escritorio.com.br"></div>
+        <div class="f"><label>Instagram <span class="opt">(opcional)</span></label><input type="text" id="ig" placeholder="@escritorio"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 -->
+
+  <div class="card" data-step="2">
+    <div class="cs"><div class="ci">📍</div><div><div class="ct">Endereço</div><div class="cs2">Localização do escritório contábil</div></div></div>
+    <div class="cb">
+      <div class="fr">
+        <div class="f"><label>CEP <span class="req">*</span></label><input type="text" id="cp" placeholder="00000-000" maxlength="9" inputmode="numeric"><div class="em">CEP inválido.</div></div>
+        <div class="f"><label>Estado <span class="req">*</span></label><select id="uf"><option value="">UF</option><option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option></select><div class="em">Selecione.</div></div>
+      </div>
+      <div class="f"><label>Cidade <span class="req">*</span></label><input type="text" id="ci3" placeholder="Ex: São Paulo"><div class="em">Informe a cidade.</div></div>
+      <div class="f"><label>Logradouro <span class="req">*</span></label><input type="text" id="lg" placeholder="Rua, Avenida, Travessa..."><div class="em">Informe o logradouro.</div></div>
+      <div class="fr">
+        <div class="f"><label>Número <span class="req">*</span></label><input type="text" id="nm" placeholder="123"><div class="em">Informe o número.</div></div>
+        <div class="f"><label>Complemento <span class="opt">(opcional)</span></label><input type="text" id="cm" placeholder="Sala, Andar..."></div>
+      </div>
+      <div class="f"><label>Bairro <span class="req">*</span></label><input type="text" id="bai" placeholder="Ex: Centro"><div class="em">Informe o bairro.</div></div>
+    </div>
+  </div>
+
+  <!-- ETAPA 3 -->
+
+  <div class="card" data-step="3">
+    <div class="cs"><div class="ci">👤</div><div><div class="ct">Responsável Principal</div><div class="cs2">Dados do sócio ou gestor responsável pela parceria</div></div></div>
+    <div class="cb">
+      <div class="f"><label>Nome Completo <span class="req">*</span></label><input type="text" id="nR" placeholder="Seu nome completo"><div class="em">Informe o nome completo.</div></div>
+      <div class="fr">
+        <div class="f"><label>CPF <span class="req">*</span></label><input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric"><div class="em">CPF inválido.</div></div>
+        <div class="f"><label>Data de Nascimento <span class="req">*</span></label><input type="text" id="dn" placeholder="DD/MM/AAAA" maxlength="10" inputmode="numeric"><div class="em">Data inválida.</div></div>
+      </div>
+      <div class="f"><label>Cargo / Função <span class="req">*</span></label><select id="cg"><option value="">Selecione...</option><option>Sócio(a) Proprietário(a)</option><option>Sócio(a) Gerente</option><option>Diretor(a)</option><option>Gerente</option><option>Contador(a) Responsável</option><option>Outro</option></select><div class="em">Selecione o cargo.</div></div>
+      <div class="f"><label>WhatsApp Pessoal <span class="req">*</span></label><input type="tel" id="wR" placeholder="(00) 00000-0000" maxlength="15"><div class="fh">Usado para comunicação direta sobre a parceria Avante.</div><div class="em">WhatsApp inválido.</div></div>
+      <div class="f"><label>E-mail Pessoal <span class="req">*</span></label><input type="email" id="eR" placeholder="seu@email.com.br" inputmode="email"><div class="em">E-mail inválido.</div></div>
+      <div class="f"><label>CRC — Registro no Conselho <span class="opt">(opcional)</span></label><input type="text" id="crc" placeholder="Ex: SP-123456/O-5"></div>
+    </div>
+  </div>
+
+  <!-- ETAPA 4 -->
+
+  <div class="card" data-step="4">
+    <div class="cs"><div class="ci">📊</div><div><div class="ct">Perfil da Carteira</div><div class="cs2">Distribuição dos clientes por regime tributário</div></div></div>
+    <div class="cb">
+      <div class="ib bl"><strong>Por que esses dados importam?</strong>Nos ajudam a priorizar quais clientes têm maior urgência de adaptação à Reforma Tributária.</div>
+      <div class="f"><label>Total de CNPJs Ativos na Carteira <span class="req">*</span></label><input type="number" id="tc" placeholder="Ex: 85" min="1" inputmode="numeric"><div class="em">Informe a quantidade total.</div></div>
+      <div class="f"><label>Distribuição por Regime <span class="req">*</span></label><div class="fh" style="margin-bottom:9px">Quantidade aproximada por regime.</div>
+        <div class="cng">
+          <div class="cni"><label>MEI</label><input type="number" id="qM" placeholder="0" min="0" inputmode="numeric"></div>
+          <div class="cni"><label>Simples ME/EPP</label><input type="number" id="qS" placeholder="0" min="0" inputmode="numeric"></div>
+          <div class="cni"><label>Lucro Presumido</label><input type="number" id="qP" placeholder="0" min="0" inputmode="numeric"></div>
+          <div class="cni"><label>Lucro Real</label><input type="number" id="qR" placeholder="0" min="0" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <div class="f"><label>Faturamento Médio Mensal do Escritório <span class="req">*</span></label><select id="fat"><option value="">Selecione a faixa...</option><option>Até R$ 20.000/mês</option><option>R$ 20.001 a R$ 50.000/mês</option><option>R$ 50.001 a R$ 100.000/mês</option><option>R$ 100.001 a R$ 200.000/mês</option><option>R$ 200.001 a R$ 300.000/mês</option><option>Acima de R$ 300.000/mês</option></select><div class="em">Selecione a faixa.</div></div>
+      <div class="f"><label>Setores Predominantes <span class="req">*</span></label>
+        <div class="cg" id="setores">
+          <label class="ci2" data-v="Serviços"><input type="checkbox"><div class="cb2"></div><span>Serviços</span></label>
+          <label class="ci2" data-v="Comércio"><input type="checkbox"><div class="cb2"></div><span>Comércio</span></label>
+          <label class="ci2" data-v="Indústria"><input type="checkbox"><div class="cb2"></div><span>Indústria</span></label>
+          <label class="ci2" data-v="Saúde"><input type="checkbox"><div class="cb2"></div><span>Saúde</span></label>
+          <label class="ci2" data-v="Educação"><input type="checkbox"><div class="cb2"></div><span>Educação</span></label>
+          <label class="ci2" data-v="Construção Civil"><input type="checkbox"><div class="cb2"></div><span>Construção Civil</span></label>
+          <label class="ci2" data-v="Tecnologia"><input type="checkbox"><div class="cb2"></div><span>Tecnologia</span></label>
+          <label class="ci2" data-v="Agronegócio"><input type="checkbox"><div class="cb2"></div><span>Agronegócio</span></label>
+          <label class="ci2" data-v="Outros"><input type="checkbox"><div class="cb2"></div><span>Outros</span></label>
+        </div>
+        <div class="em" id="sErr" style="display:none">Selecione ao menos um setor.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETAPA 5 -->
+
+  <div class="card" data-step="5">
+    <div class="cs"><div class="ci">🎯</div><div><div class="ct">Prontidão Avante</div><div class="cs2">Seu momento atual e expectativas com a parceria</div></div></div>
+    <div class="cb">
+      <div class="f"><label>Nível de conhecimento sobre a Reforma Tributária <span class="req">*</span></label>
+        <div class="sg" id="nivelRT"><div class="sb" data-v="1">1</div><div class="sb" data-v="2">2</div><div class="sb" data-v="3">3</div><div class="sb" data-v="4">4</div><div class="sb" data-v="5">5</div></div>
+        <div class="sl"><span>Iniciando</span><span>Expert</span></div>
+        <div class="em" id="nErr" style="display:none">Selecione seu nível.</div>
+      </div>
+      <div class="dv"></div>
+      <div class="f"><label>Clientes já perguntaram sobre a RT? <span class="req">*</span></label>
+        <div class="rg" id="perguntaram"><div class="rb" data-v="Sim, frequentemente">Sim, frequentemente</div><div class="rb" data-v="Sim, raramente">Sim, raramente</div><div class="rb" data-v="Ainda não">Ainda não</div></div>
+        <div class="em" id="pErr" style="display:none">Selecione uma opção.</div>
+      </div>
+      <div class="dv"></div>
+      <div class="f"><label>O que mais te interessa no modelo Avante? <span class="req">*</span></label>
+        <div class="cg" id="interesse">
+          <label class="ci2" data-v="Nova fonte de receita"><input type="checkbox"><div class="cb2"></div><span>Nova fonte de receita para o escritório</span></label>
+          <label class="ci2" data-v="Posicionamento especialista RT"><input type="checkbox"><div class="cb2"></div><span>Posicionamento como especialista em RT</span></label>
+          <label class="ci2" data-v="Fidelização da carteira"><input type="checkbox"><div class="cb2"></div><span>Fidelização e retenção da carteira</span></label>
+          <label class="ci2" data-v="Arsenal de materiais prontos"><input type="checkbox"><div class="cb2"></div><span>Arsenal de materiais e conteúdos prontos</span></label>
+          <label class="ci2" data-v="Suporte técnico em RT"><input type="checkbox"><div class="cb2"></div><span>Suporte técnico em Reforma Tributária</span></label>
+          <label class="ci2" data-v="Comunidade de contadores"><input type="checkbox"><div class="cb2"></div><span>Comunidade de contadores parceiros</span></label>
+        </div>
+        <div class="em" id="iErr" style="display:none">Selecione ao menos um interesse.</div>
+      </div>
+      <div class="dv"></div>
+      <div class="f"><label>Em quanto tempo pretende ativar sua carteira? <span class="req">*</span></label><select id="prazo"><option value="">Selecione...</option><option>Imediatamente — próximos 30 dias</option><option>Em 1 a 3 meses</option><option>Em 3 a 6 meses</option><option>Ainda estou avaliando</option></select><div class="em">Selecione o prazo.</div></div>
+      <div class="f"><label>Como ficou sabendo do Projeto Avante? <span class="req">*</span></label><select id="como"><option value="">Selecione...</option><option>Evento presencial</option><option>Indicação de outro contador</option><option>Instagram / Redes sociais</option><option>WhatsApp / Grupo</option><option>Google / Busca online</option><option>Parceiro ou associação contábil</option><option>Outro</option></select><div class="em">Selecione como conheceu.</div></div>
+      <div class="f"><label>Expectativa ou mensagem para o time <span class="opt">(opcional)</span></label><textarea id="msg" placeholder="Compartilhe sua principal expectativa ou dúvida sobre o Avante..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ETAPA 6 -->
+
+  <div class="card" data-step="6">
+    <div class="cs"><div class="ci">✅</div><div><div class="ct">Confirmação</div><div class="cs2">Leia e confirme os termos da parceria Avante</div></div></div>
+    <div class="cb">
+      <div class="tb"><h4>Termo de Parceria — Contabilidade Associada</h4>Ao se cadastrar, você manifesta interesse em integrar o modelo Contabilidade Associada do Projeto Avante, comprometendo-se a (i) apresentar o modelo à sua carteira de clientes; (ii) utilizar os materiais fornecidos com responsabilidade; (iii) manter sigilo sobre conteúdos exclusivos do programa. A parceria não gera vínculo empregatício. O Avante reserva-se ao direito de aceitar ou recusar cadastros que não se enquadrem no perfil do programa.</div>
+      <div class="f"><label>Autorizações <span class="req">*</span></label>
+        <div class="cg">
+          <label class="ci2" id="t1"><input type="checkbox"><div class="cb2"></div><span>Li e aceito os termos de parceria do Projeto Avante</span></label>
+          <label class="ci2" id="t2"><input type="checkbox"><div class="cb2"></div><span>Autorizo contato via WhatsApp para comunicações do programa</span></label>
+          <label class="ci2" id="t3"><input type="checkbox"><div class="cb2"></div><span>Autorizo o uso dos meus dados conforme a LGPD para gestão da parceria</span></label>
+        </div>
+        <div class="em" id="tErr" style="display:none">Aceite todos os termos para continuar.</div>
+      </div>
+      <div class="dv"></div>
+      <div class="ib gn"><strong>Próximos passos após o cadastro</strong>Em até 24h você receberá no WhatsApp a mensagem de boas-vindas com o link do grupo de contadores parceiros e o material de onboarding do Avante.</div>
+      <button class="btn bs" onclick="sub()">CONFIRMAR CADASTRO →</button>
+    </div>
+  </div>
+
+  <!-- SUCESSO -->
+
+  <div class="sc" id="scr">
+    <div class="si2">🎉</div>
+    <h2>Cadastro Realizado!</h2>
+    <p>Bem-vindo à Contabilidade Associada Avante. Em até 24h você receberá a mensagem de boas-vindas no WhatsApp.</p>
+    <div class="scard">
+      <div class="sitem"><span class="ico">📱</span><span>Fique de olho no WhatsApp — o time Avante entrará em contato em breve.</span></div>
+      <div class="sitem"><span class="ico">📂</span><span>Você receberá o material de onboarding e o acesso ao grupo de parceiros.</span></div>
+      <div class="sitem"><span class="ico">🚀</span><span>Próximo passo: sessão de ativação da sua carteira com o time Avante.</span></div>
+    </div>
+  </div>
+
+  <div class="bg" id="nav">
+    <button class="btn bk" id="bBack" onclick="prev()" style="display:none">← Voltar</button>
+    <button class="btn bn" id="bNext" onclick="nxt()">CONTINUAR →</button>
+  </div>
+</div>
+
+<script>
+let step=1,tot=6,rtv=null,pv=null;
+function init(){
+  const dr=document.getElementById('dotRow');
+  for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='sd'+(i===0?' active':'');d.id='d'+i;dr.appendChild(d);}
+  document.getElementById('tLbl').textContent=tot;
+  upNav();masks();checks();scale();radios();
+}
+function upNav(){
+  document.getElementById('sLbl').textContent=step;
+  document.getElementById('bBack').style.display=step>1?'block':'none';
+  document.getElementById('bNext').style.display=step<tot?'block':'none';
+  for(let i=0;i<tot;i++){const d=document.getElementById('d'+i);if(!d)continue;d.className='sd';if(i+1<step)d.classList.add('done');else if(i+1===step)d.classList.add('active');}
+}
+function show(s){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));const t=document.querySelector('[data-step="'+s+'"]');if(t)t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function nxt(){if(!val(step))return;step++;show(step);upNav();}
+function prev(){step--;show(step);upNav();}
+function masks(){
+  const m=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('input',()=>{e.value=fn(e.value);});};
+  m('cn',v=>{v=v.replace(/\D/g,'').slice(0,14);if(v.length>12)v=v.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,'$1.$2.$3/$4-$5');else if(v.length>8)v=v.replace(/^(\d{2})(\d{3})(\d{3})(\d{0,4}).*/,'$1.$2.$3/$4');else if(v.length>5)v=v.replace(/^(\d{2})(\d{3})(\d{0,3}).*/,'$1.$2.$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d{0,3}).*/,'$1.$2');return v;});
+  m('cpf',v=>{v=v.replace(/\D/g,'').slice(0,11);if(v.length>9)v=v.replace(/^(\d{3})(\d{3})(\d{3})(\d{0,2}).*/,'$1.$2.$3-$4');else if(v.length>6)v=v.replace(/^(\d{3})(\d{3})(\d{0,3}).*/,'$1.$2.$3');else if(v.length>3)v=v.replace(/^(\d{3})(\d{0,3}).*/,'$1.$2');return v;});
+  ['wE','wR'].forEach(id=>{m(id,v=>{v=v.replace(/\D/g,'').slice(0,11);if(v.length>10)v=v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/,'($1) $2-$3');else if(v.length>6)v=v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/,'($1) $2-$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d{0,5}).*/,'($1) $2');return v;});});
+  m('cp',v=>{v=v.replace(/\D/g,'').slice(0,8);if(v.length>5)v=v.replace(/^(\d{5})(\d{0,3}).*/,'$1-$2');return v;});
+  m('dn',v=>{v=v.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.replace(/^(\d{2})(\d{2})(\d{0,4}).*/,'$1/$2/$3');else if(v.length>2)v=v.replace(/^(\d{2})(\d{0,2}).*/,'$1/$2');return v;});
+}
+function checks(){document.querySelectorAll('.ci2').forEach(el=>{el.addEventListener('click',()=>{el.classList.toggle('ck');const c=el.querySelector('input[type="checkbox"]');if(c)c.checked=!c.checked;});});}
+function scale(){document.querySelectorAll('#nivelRT .sb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#nivelRT .sb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');rtv=b.dataset.v;document.getElementById('nErr').style.display='none';});});}
+function radios(){document.querySelectorAll('#perguntaram .rb').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#perguntaram .rb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pv=b.dataset.v;document.getElementById('pErr').style.display='none';});});}
+function se(id,err){const e=document.getElementById(id);if(!e)return;const f=e.closest('.f');err?(e.classList.add('error'),f&&f.classList.add('he')):(e.classList.remove('error'),f&&f.classList.remove('he'));}
+const isEm=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function val(s){
+  let ok=true;
+  if(s===1){
+    const n=document.getElementById('nE').value.trim();se('nE',!n);if(!n)ok=false;
+    const c=document.getElementById('cn').value.replace(/\D/g,'');se('cn',c.length!==14);if(c.length!==14)ok=false;
+    const w=document.getElementById('wE').value.replace(/\D/g,'');se('wE',w.length<10);if(w.length<10)ok=false;
+    const a=document.getElementById('aF').value;se('aF',!a||a<1950||a>2026);if(!a||a<1950||a>2026)ok=false;
+    const e=document.getElementById('eE').value.trim();se('eE',!isEm(e));if(!isEm(e))ok=false;
+  }
+  if(s===2){
+    const c=document.getElementById('cp').value.replace(/\D/g,'');se('cp',c.length!==8);if(c.length!==8)ok=false;
+    const u=document.getElementById('uf').value;se('uf',!u);if(!u)ok=false;
+    const ci=document.getElementById('ci3').value.trim();se('ci3',!ci);if(!ci)ok=false;
+    const l=document.getElementById('lg').value.trim();se('lg',!l);if(!l)ok=false;
+    const n=document.getElementById('nm').value.trim();se('nm',!n);if(!n)ok=false;
+    const b=document.getElementById('bai').value.trim();se('bai',!b);if(!b)ok=false;
+  }
+  if(s===3){
+    const n=document.getElementById('nR').value.trim();se('nR',!n);if(!n)ok=false;
+    const c=document.getElementById('cpf').value.replace(/\D/g,'');se('cpf',c.length!==11);if(c.length!==11)ok=false;
+    const d=document.getElementById('dn').value.replace(/\D/g,'');se('dn',d.length!==8);if(d.length!==8)ok=false;
+    const cg=document.getElementById('cg').value;se('cg',!cg);if(!cg)ok=false;
+    const w=document.getElementById('wR').value.replace(/\D/g,'');se('wR',w.length<10);if(w.length<10)ok=false;
+    const e=document.getElementById('eR').value.trim();se('eR',!isEm(e));if(!isEm(e))ok=false;
+  }
+  if(s===4){
+    const t=document.getElementById('tc').value;se('tc',!t||t<1);if(!t||t<1)ok=false;
+    const f=document.getElementById('fat').value;se('fat',!f);if(!f)ok=false;
+    const sl=[...document.querySelectorAll('#setores .ci2.ck')];
+    const se2=document.getElementById('sErr');
+    if(sl.length===0){se2.style.display='block';ok=false;}else{se2.style.display='none';}
+  }
+  if(s===5){
+    if(!rtv){document.getElementById('nErr').style.display='block';ok=false;}
+    if(!pv){document.getElementById('pErr').style.display='block';ok=false;}
+    const il=[...document.querySelectorAll('#interesse .ci2.ck')];
+    const ie=document.getElementById('iErr');
+    if(il.length===0){ie.style.display='block';ok=false;}else{ie.style.display='none';}
+    const p=document.getElementById('prazo').value;se('prazo',!p);if(!p)ok=false;
+    const co=document.getElementById('como').value;se('como',!co);if(!co)ok=false;
+  }
+  return ok;
+}
+function sub(){
+  const a=document.getElementById('t1').classList.contains('ck');
+  const b=document.getElementById('t2').classList.contains('ck');
+  const c=document.getElementById('t3').classList.contains('ck');
+  if(!a||!b||!c){document.getElementById('tErr').style.display='block';return;}
+  document.querySelectorAll('.card').forEach(x=>x.style.display='none');
+  document.getElementById('progWrap').style.display='none';
+  document.getElementById('nav').style.display='none';
+  document.querySelector('.logo-area').style.display='none';
+  document.getElementById('scr').classList.add('show');
+}
+init();
+</script>
+
+</body>
+</html>
